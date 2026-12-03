@@ -8,7 +8,7 @@
 </head>
 <body>
     <main id="content-container">
-        <video src=""></video>
+        <img src="" alt=""></img>
         <button type="button" id="play"></button>
     </main>
     <aside>
@@ -22,19 +22,45 @@
         <div id="user-container">
             <img src="" alt="">
             <h1 id="username">placeholder</h1>
-            <button type="button" id="follow"></button>
+            <button type="button" id="follow">Follow</button>
         </div>
         <div id="description-container">
             <div id="description-text">
-                <p></p>
-                <p class="prompt"></p>
+                <p>
+                    Blah blah blah text about the video #livelaughlove
+                    <span class="prompt">more</span>
+                </p>
             </div>
-            <p class="prompt"></p>
+            <p class="prompt">See translation</p>
         </div>
     </section>
     <footer>
         
     </footer>
+
+    <!-- melt filter definition from https://joshpuckett.me/melt-effect edited-->
+    <svg aria-hidden id="melt-svg">
+      <defs>
+        <filter
+          id="melt-filter"
+          x="-150%" y="-150%" width="400%" height="400%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.035"
+            numOctaves="3"
+            seed="4"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic" in2="noise"
+            scale="20"
+            xChannelSelector="R" yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
 </body>
 </html>
 
