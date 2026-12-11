@@ -15,12 +15,13 @@ body, #content-container {
     font-family: TikTokFont, Arial, Tahoma, PingFangSC, sans-serif;
 }
 
-p {
+p, span, #follow {
     margin: 1vh 0;
+    font-size: 4vw;
 }
 
 h1 {
-    font-size: larger;
+    font-size: 5vw;
 }
 
 #content-container {
@@ -37,10 +38,11 @@ aside, section, #play {
 aside {
     display: flex;
     flex-direction: column;
-    gap: 2vh;
+    align-items: center;
+    gap: 3vh;
 
     right: 10vw;
-    bottom: 5vh;
+    bottom: 6vh;
 }
 
 #content-info-container {
@@ -61,9 +63,44 @@ aside {
 }
 
 button {
-    width: 8vw;
-    height: 8vw;
+    width: 7.5vw;
+    height: 7.5vw;
     
+    background: transparent no-repeat center;
+    border: none;
+
+    opacity: 90%;
+}
+
+button:hover {
+    opacity: 98%;
+}
+
+#play {
+    width: 13vw;
+    height: 13vw;
+    background-image: url(media/music-player-play-round-black-icon.svg);
+}
+
+#magic {
+    background-image: url(media/starburst-four-point-icon.svg);
+}
+
+#like {
+    background-image: url(media/heart-icon.svg);
+}
+
+#comment {
+    background-image: url(media/comment-box-icon.svg);
+    width: 7vw;
+}
+
+#save {
+    background-image: url(media/bookmark-add-solid-icon.svg);
+}
+
+#share {
+    background-image: url(media/forward-arrow-icon.svg);
 }
 
 .prompt {
@@ -76,7 +113,15 @@ button {
 }
 
 #follow {
-    width: 16vw;
+    width: 18vw;
+    height: 4vh;
+    background-color: white;
+    color: rgb(32, 11, 2);
+    border-radius: 12px;
+
+    font-size: 3.5vw;
+    font-style: italic;
+    font-weight: bolder;
 }
 
 .melting {
