@@ -48,6 +48,7 @@
           colorInterpolationFilters="sRGB"
         >
           <feTurbulence
+            id="feTurbulence"
             type="fractalNoise"
             baseFrequency="0.012 0.035"
             numOctaves="3"
@@ -55,10 +56,22 @@
             result="noise"
           />
           <feDisplacementMap
+            id="feDisplacementMap"
             in="SourceGraphic" in2="noise"
             scale="20"
             xChannelSelector="R" yChannelSelector="G"
+          >
+          <animate
+            id="distortion-animation"
+            attributeName="scale"
+            from="0"
+            to="80"
+            dur="1.5"
+            begin="indefinite"
+            end="indefinite"
+            fill="freeze"
           />
+          </feDisplacementMap>
         </filter>
       </defs>
     </svg>

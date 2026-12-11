@@ -79,8 +79,31 @@ button {
     width: 16vw;
 }
 
+.melting {
+    filter: url(#melt-filter);
+    animation: fadeOutUp 1.5s ease-in;
+    animation-fill-mode: forwards;
+}
+
+.transparent-background {
+    background-color: transparent !important; 
+}
+
 #melt-svg {
     position: 'absolute';
     width: 0; 
     height: 0;
+}
+
+/* animation keyframes */
+
+@keyframes fadeOutUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
 }
