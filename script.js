@@ -10,17 +10,36 @@ document.addEventListener("DOMContentLoaded", () => {
         
     })
     */
+    var meltedObjCount = 0;
+    var allImpermanentElements = document.getElementsByClassName("impermanent");
+    var impermanentCount = allImpermanentElements.length
 
-    var impermanentElements = document.getElementsByClassName("impermanent");
-
-    for(let i = 0; i < impermanentElements.length; i++) {
-      impermanentElements[i].addEventListener("click", function() {
-        console.log("Clicked index: " + i);
-        impermanentElements[i].classList.add("melting");
+    for(let i = 0; i < impermanentCount; i++) {
+      allImpermanentElements[i].addEventListener("click", function meltObject() {
+        allImpermanentElements[i].classList.add("melting");
+        allImpermanentElements[i].removeEventListener("click", meltObject);
         document.getElementById('distortion-animation').beginElement();
+
+        console.log("Clicked index: " + i);
+        meltedObjCount++;
+        console.log(meltedObjCount);
+
+        if (impermanentCount <= meltedObjCount)
+          meditation();
+        //impermanentLeftCount =  //potential for improvement in code versatility 
       })
     }
 
     //while (document.getElementsByClassName("impermanent") == True) {}
 })
 
+styles = document.styleSheets[0].cssRules;
+console.log(styles);
+
+function meditation() {
+  document.body.style.animationPlayState = "running";
+  //console.log(document.styleSheets.);
+  setTimeout(() => {
+      document.body.innerHTML = "";
+  }, document.body.style.animationDuration);
+}
