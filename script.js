@@ -25,21 +25,31 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log(meltedObjCount);
 
         if (impermanentCount <= meltedObjCount)
-          meditation();
+          breathe();
         //impermanentLeftCount =  //potential for improvement in code versatility 
       })
     }
 
-    //while (document.getElementsByClassName("impermanent") == True) {}
+    
 })
 
-styles = document.styleSheets[0].cssRules;
-console.log(styles);
+styles = document.styleSheets[0];
+let animDuration = ""
+animDuration = styles.cssRules[4].style.animationDuration //depends on the body animation styles location
+              .slice(0, -1);
+console.log(animDuration);
 
-function meditation() {
-  document.body.style.animationPlayState = "running";
+function breathe() {
+  //document.body.style.animationPlayState = "running";
+  styles.insertRule("#content-container {animation-play-state: running !important}");
   //console.log(document.styleSheets.);
+   
   setTimeout(() => {
-      document.body.innerHTML = "";
-  }, document.body.style.animationDuration);
+      wipeClean();
+  }, (animDuration + "200")); 
+}
+
+function wipeClean() {
+  document.body.innerHTML = '<div id="breathe-div"><video id="breathe-video" src="media/animation/0001-0384.mov" autoplay loop></video></div><div id="breathe-text-div"><div></div><p>Hold</p><div></div><p>In</p><p>Breathe</p><p>Out</p><div></div><p>Hold</p><div></div></div>';
+  styles.insertRule("body, #breathe-video {animation-play-state: running !important}");
 }
