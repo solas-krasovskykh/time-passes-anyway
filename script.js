@@ -50,6 +50,6 @@ function breathe() {
 }
 
 function wipeClean() {
-  document.body.innerHTML = '<div id="breathe-div"><video id="breathe-video" src="media/animation/0001-0384.mov" autoplay loop></video></div><div id="breathe-text-div"><div></div><p>Hold</p><div></div><p>In</p><p>Breathe</p><p>Out</p><div></div><p>Hold</p><div></div></div>';
+  document.body.innerHTML = '<div id="breathe-div"><video id="breathe-video" src="media/animation/anim-transparent-background.webm" autoplay loop></video></div><div id="breathe-text-div"><div></div><p>Hold</p><div></div><p>In</p><p>Breathe</p><p>Out</p><div></div><p>Hold</p><div></div></div>';
   styles.insertRule("body, #breathe-video {animation-play-state: running !important}");
 }
