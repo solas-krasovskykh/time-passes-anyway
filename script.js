@@ -14,8 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
     var allImpermanentElements = document.getElementsByClassName("impermanent");
     var impermanentCount = allImpermanentElements.length
 
+    var timeout = 1500; // 1.5s timeout, change if melt animation timimg is changed 
+    var meltingInProgress = false;
+
     for(let i = 0; i < impermanentCount; i++) {
       allImpermanentElements[i].addEventListener("click", function meltObject() {
+        if (meltingInProgress)
+          return;
+        
         allImpermanentElements[i].classList.add("melting");
         allImpermanentElements[i].removeEventListener("click", meltObject);
         document.getElementById('distortion-animation').beginElement();
@@ -27,6 +33,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (impermanentCount <= meltedObjCount)
           breathe();
         //impermanentLeftCount =  //potential for improvement in code versatility 
+
+        meltingInProgress = true;
+
+        setTimeout(() => {
+          meltingInProgress = false;
+        }, (timeout)); 
       })
     }
 
