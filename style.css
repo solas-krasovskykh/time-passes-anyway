@@ -8,7 +8,7 @@ body, #content-container, #breathe-div {
     justify-content: center;
 
     width: 100vw;
-    height: 100vh;
+    height: 100%;
     margin: 0;
 
     color:beige;
@@ -41,20 +41,27 @@ body, #breathe-video {
 
 p, span, #follow {
     margin: 1vh 0;
-    font-size: 4vw;
 }
 
-h1 {
-    font-size: 5vw;
+#username {
+    font-size: min(3vh, 8vw);
 }
 
 #content-container {
-    width: 90vw;
-    /* max-width: 600px; - potential improvement for pc viewing*/
-    height: 95vh;
     background-color: rgb(32, 11, 2);
     border-radius: 15px;
     overflow: hidden;
+}
+
+#content-container, #overlay {
+    width: 90vw;
+    max-width: 60vh;
+    height: 95%;
+    pointer-events: none;
+}
+
+#content-container *, #overlay * {
+    pointer-events: auto;
 }
 
 #content {
@@ -65,7 +72,7 @@ h1 {
     object-fit: cover;
 }
 
-aside, section, #play {
+aside, section, #play, #overlay{
     position: absolute;
 }
 
@@ -75,29 +82,33 @@ aside {
     align-items: center;
     gap: 3vh;
 
-    right: 10vw;
-    bottom: 6vh;
+    right: 5%;
+    bottom: 3.5%;
 }
 
 #content-info-container {
     display: flex;
     flex-direction: column;
 
-    left: 10vw;
-    bottom: 5vh;
+    left: 5%;
+    bottom: 2.5%;
 
-    width: 65vw;
+    width: 50vw;
+    max-width: 40vh;
+    
+    font-size: min(5vw, 3vh);
 }
 
 #user-container {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 3vw;
+    column-gap: min(3vw, 2vh);
+    height: min(8vh, 20vw);
 }
 
 #pfp {
-    width: 8vw;
+    width: min(8vw, 6vh);
     border-style: ridge;
     border-width: 0.3vw;
     border-color: rgba(245, 245, 220, 80%);
@@ -105,8 +116,8 @@ aside {
 }
 
 button {
-    width: 7.5vw;
-    height: 7.5vw;
+    width: min(8.5vw, 6vh);
+    height: min(8.5vw, 6vh);
     
     background: transparent no-repeat center;
     border: none;
@@ -119,8 +130,8 @@ button:hover {
 }
 
 #play {
-    width: 13vw;
-    height: 13vw;
+    width: min(13vw, 13vh);
+    height: min(13vw, 13vh);
     background-image: url(media/music-player-play-round-black-icon.svg);
 }
 
@@ -134,7 +145,7 @@ button:hover {
 
 #comment {
     background-image: url(media/comment-box-icon.svg);
-    width: 7vw;
+    width: min(8vw, 5.5vh);
 }
 
 #save {
@@ -155,13 +166,13 @@ button:hover {
 }
 
 #follow {
-    width: 18vw;
-    height: 4vh;
+    min-width: min(16vw, 12vh);
+    height: 40%;
     background-color: white;
     color: rgb(32, 11, 2);
     border-radius: 12px;
 
-    font-size: 3.5vw;
+    font-size: min(3.5vw, 2.5vh);
     font-style: italic;
     font-weight: bolder;
 }
@@ -177,7 +188,7 @@ button:hover {
 }
 
 #melt-svg {
-    position: 'absolute';
+    position: absolute;
     width: 0; 
     height: 0;
 }
@@ -194,6 +205,11 @@ button:hover {
 
     font-family:'Courier New', Courier, monospace;
 }
+
+html {
+    height: 100%;
+}
+
 
 /* animation keyframes */
 
